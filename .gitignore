@@ -1,0 +1,20 @@
+# Windows / system
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# IDE / editors
+.vscode/
+.idea/
+*.log
+
+# Build / cache (if any)
+dist/
+build/
+node_modules/
+
+# Big assets kept outside repo
+/ecolos_v1/public/ffmpeg-2025-11-17-git-e94439e49b-full_build/
+/ecolos_v1/public/intro vid/
+/ecolos_v1/public/video/

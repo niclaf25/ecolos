@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecolos Ferry</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader-overlay">
+        <div class="loader-content">
+            <video id="loading-video" muted playsinline>
+                <source src="public/intro vid/intro vid-1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Main Video Container (Fixed) -->
+    <div id="video-container">
+        <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <!-- Top Sticky Warning (Seasonal) -->
+    <div id="top-warning-bar" style="display: none;">
+        <span class="warning-text">Seasonal closure is usually around mid December</span>
+    </div>
+
+    <!-- UI Layer (Fixed on top of video) -->
+    <div id="ui-layer">
+        <header>
+            <!-- Logo (Top Left) -->
+            <div class="logo-container">
+                <div class="logo">ECOLOS</div>
+                <div class="logo-sub">The Rockland-Thurso Ferry</div>
+            </div>
+
+            <div class="controls">
+                <!-- Red/Green Pill Widget -->
+                <div class="status-wrapper">
+                    <div id="status-widget">
+                        <div id="status-indicator"></div>
+                        <div class="status-text-group">
+                            <span id="status-text-main">OPEN</span>
+                            <span id="status-text-sub">Closes at 10:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="lang-toggle" aria-label="Toggle Language">FR</button>
+            </div>
+        </header>
+
+        <!-- Hero Title (Centers on load) -->
+        <div id="hero-title">
+            <!-- <h1>Rockland-Thurso Ferry</h1> -->
+        </div>
+
+        <!-- End Page Overlay -->
+        <div id="end-page">
+            <div class="end-content">
+                <h2>ECOLOS FERRY</h2>
+                <p>Thank you for traveling with us.</p>
+                <div class="links">
+                    <a href="#">Contact</a>
+                    <a href="#">Facebook</a>
+                </div>
+                <footer>&copy; 2025 Ecolos. All rights reserved.</footer>
+            </div>
+        </div>
+
+        <div id="debug-info" style="display: none; position: fixed; bottom: 10px; left: 10px; color: lime; font-family: monospace; z-index: 9999;">
+            Frame: <span id="frame-display">0</span> | Progress: <span id="progress-display">0%</span>
+        </div>
+
+        <!-- Content Cards Container -->
+        <div id="cards-container">
+            
+            <!-- Hours & Rates -->
+            <div class="card" id="card-hours-rates">
+                <div class="card-content" data-lang="en">
+                    <h2>Hours & Rates</h2>
+                    <div class="section">
+                        <h3>Hours</h3>
+                        <p>Monday – Friday : 5am to 10pm</p>
+                        <p>Saturday – Sunday : 6am to 10pm</p>
+                    </div>
+                    <div class="section">
+                        <h3>Rates</h3>
+                        <p>A 2.5% processing fee applies to card payments.</p>
+                        <ul>
+                            <li>$9.00 per car/truck</li>
+                            <li>$5.00 per motorcycle</li>
+                            <li>$2.00 per bicycle</li>
+                            <li>$14.00 for vehicle + trailer (&lt; 40 ft)</li>
+                            <li>$19.00 for vehicle + trailer (&gt; 40 ft)</li>
+                            <li>Free for pedestrians</li>
+                        </ul>
+                        <p class="note">Max load: 31 metric Ton (68,000lbs) | Max length: 60 feet</p>
+                    </div>
+                </div>
+                <div class="card-content" data-lang="fr" style="display:none">
+                    <h2>Heures & Tarifs</h2>
+                    <div class="section">
+                        <h3>Heures</h3>
+                        <p>Lundi – Vendredi : 5h à 22h</p>
+                        <p>Samedi – Dimanche : 6h à 22h</p>
+                    </div>
+                    <div class="section">
+                        <h3>Tarifs</h3>
+                        <p>Des frais de traitement de 2,5 % s'appliquent aux paiements par carte.</p>
+                        <ul>
+                            <li>9,00 $ par voiture/camion</li>
+                            <li>5,00 $ par moto</li>
+                            <li>2,00 $ par vélo</li>
+                            <li>14,00 $ pour véhicule + remorque (&lt; 40 pi)</li>
+                            <li>19,00 $ pour véhicule + remorque (&gt; 40 pi)</li>
+                            <li>Gratuit pour les piétons</li>
+                        </ul>
+                        <p class="note">Charge max : 31 tonnes métriques (68 000 lb) | Longueur max : 60 pieds</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="card" id="card-location">
+                <div class="card-content" data-lang="en">
+                    <h2>Location & Contact</h2>
+                    <address>
+                        700 Onesime Guibord Rd,<br>
+                        Rockland, Ontario<br>
+                        Canada
+                    </address>
+                    <div class="contact-info">
+                        <p>613-794-9891</p>
+                        <p>ecolosferry@gmail.com</p>
+                        <p>www.ecolos.ca</p>
+                    </div>
+                    <div class="socials">
+                        Facebook | Instagram | X
+                    </div>
+                    <div class="payment-methods">
+                        Accepts Cash or Tap
+                    </div>
+                </div>
+                <div class="card-content" data-lang="fr" style="display:none">
+                    <h2>Emplacement & Contact</h2>
+                    <address>
+                        700 Ch. Onesime Guibord,<br>
+                        Rockland, Ontario<br>
+                        Canada
+                    </address>
+                    <div class="contact-info">
+                        <p>613-794-9891</p>
+                        <p>ecolosferry@gmail.com</p>
+                        <p>www.ecolos.ca</p>
+                    </div>
+                    <div class="socials">
+                        Facebook | Instagram | X
+                    </div>
+                    <div class="payment-methods">
+                        Accepte Espèces ou Interac
+                    </div>
+                </div>
+            </div>
+
+             <!-- History -->
+             <div class="card" id="card-history">
+                <div class="card-content" data-lang="en">
+                    <h2>History</h2>
+                    <p>A ferry service operated here from the 1920s until 1996-97.</p>
+                    <p>After a 1988 feasibility study, the United Council of Prescott Russell invested nearly $3 million in the early 90s for a road and bridge to Clarence Island.</p>
+                    <p>The service was lost due to noise from heavy trucks, but the road is now a no-truck route.</p>
+                    <p>A 2005 petition for the return of the ferry generated over 6000 signatures.</p>
+                    <p><strong>Impact:</strong> Saves time, reduces commuting mileage (saving 150,000L of gas yearly), and creates jobs.</p>
+                </div>
+                <div class="card-content" data-lang="fr" style="display:none">
+                    <h2>Histoire</h2>
+                    <p>Un service de traversier a fonctionné ici des années 1920 jusqu'en 1996-97.</p>
+                    <p>Après une étude de faisabilité en 1988, le Conseil uni de Prescott Russell a investi près de 3 millions de dollars au début des années 90 pour une route et un pont vers l'île Clarence.</p>
+                    <p>Le service a été perdu à cause du bruit des camions lourds, mais la route est maintenant interdite aux camions.</p>
+                    <p>Une pétition en 2005 pour le retour du traversier a recueilli plus de 6000 signatures.</p>
+                    <p><strong>Impact :</strong> Gain de temps, réduction du kilométrage (150 000L d'essence économisés par an) et création d'emplois.</p>
+                </div>
+            </div>
+
+            <!-- About Ecolos -->
+            <div class="card" id="card-about">
+                <div class="card-content" data-lang="en">
+                    <h2>About ECOLOS</h2>
+                    <p>ECOLOS is a green public transportation ferry service between Clarence Island and Thurso.</p>
+                    <p><strong>Unique Zero-Emission Propulsion:</strong> Energized by grid-recharged batteries.</p>
+                    <p>The ferry was purchased from the Ministry of Ontario and underwent extensive upgrades: electric drives replaced diesel, the hull was widened for batteries, and the wheelhouse was replaced.</p>
+                    <p>As a cable ferry without props, it causes no water agitation and less noise.</p>
+                </div>
+                <div class="card-content" data-lang="fr" style="display:none">
+                    <h2>À propos d'ECOLOS</h2>
+                    <p>ECOLOS est un service de traversier vert entre l'île Clarence et Thurso.</p>
+                    <p><strong>Propulsion zéro émission unique :</strong> Alimentée par des batteries rechargées sur le réseau.</p>
+                    <p>Le traversier a été acheté au ministère de l'Ontario et a subi d'importantes améliorations : moteurs électriques, coque élargie pour les batteries et nouvelle timonerie.</p>
+                    <p>En tant que traversier à câble sans hélices, il ne cause aucune agitation de l'eau et moins de bruit.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scroll Spacer (Drives the animation) -->
+    <div id="scroll-spacer"></div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
